@@ -41,7 +41,7 @@ The validator rejects unknown fields, ambiguous/escaping scopes, non-loop cycles
 
 ## Runtime selection
 
-By default, run the validated contract as provider passes with a truthful capability mapping and recorded node evidence. A run that must survive process or session loss can add the Project Manager-owned [graph runtime ledger](graph-runtime.md).
+By default, run the validated contract as provider passes with a truthful capability mapping and recorded node evidence. A run that must survive process or session loss can add the Project Manager-owned [graph runtime ledger](runtimes.md).
 
 An external scheduler (a custom queue, LangGraph, Google ADK, AutoGen or similar) is never a default dependency. Adopt one only after verifying its current persistence, recovery and human-interrupt semantics for the target project. Replay can re-run downstream effects, so consequential nodes keep Harness approval binding and an idempotency key.
 
@@ -58,7 +58,3 @@ Parallel execution requires verified isolated-worker capability, disjoint owners
 ## Knowledge graph boundary
 
 Do not turn projects into knowledge graphs: `MEMORY.json`, generated views, `WORKFLOW.md`/`STATE.json` and `PROJECT-MAP.md` already separate authority. Any LLM-written wiki or graph is a derived layer, never authority.
-
-## Research basis
-
-The dated evidence behind this design (checked August 2026) lives in [research-basis-2026.md](research-basis-2026.md#graph-engineering); read it only when changing this policy.

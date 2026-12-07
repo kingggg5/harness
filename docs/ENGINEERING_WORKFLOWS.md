@@ -63,4 +63,4 @@ Harness review: review the staged changes against our acceptance criteria and re
 Harness: retrospect on this session and propose the smallest improvements to checks and navigation.
 ```
 
-See the [worked slice example](../examples/spec-to-slices.md) for the artifact and dependency shape.
+The [spec-to-slices reference](../skills/best-in-code/references/spec-to-slices.md) shows the artifact and dependency shape.

@@ -55,7 +55,6 @@ REQUIRED_FILES = (
 	"SECURITY.md",
 	"THIRD-PARTY-NOTICES.md",
 	"docs/ENGINEERING_WORKFLOWS.md",
-	"examples/spec-to-slices.md",
 	"adapters/project/AGENTS.md.fragment",
 	"adapters/project/CLAUDE.md.fragment",
 	"adapters/project/GEMINI.md.fragment",
@@ -63,17 +62,12 @@ REQUIRED_FILES = (
 	"skills/best-in-code/SKILL.md",
 	"skills/best-in-code/agents/openai.yaml",
 	"skills/best-in-code/references/mode-routing.md",
+	"skills/best-in-code/references/runtimes.md",
 	"skills/best-in-code/references/workflow-graph.md",
 	"skills/best-in-code/references/graph-engineering.md",
-	"skills/best-in-code/references/graph-runtime.md",
 	"skills/best-in-code/references/loop-engineering.md",
-	"skills/best-in-code/references/loop-runtime.md",
 	"skills/best-in-code/references/execution-isolation.md",
-	"skills/best-in-code/references/execution-runtime.md",
-	"skills/best-in-code/references/context-compiler.md",
-	"skills/best-in-code/references/eval-runtime.md",
 	"skills/best-in-code/references/model-routing.md",
-	"skills/best-in-code/references/decision-runtime.md",
 	"skills/best-in-code/references/performance-engineering.md",
 	"skills/best-in-code/references/requirements-analysis.md",
 	"skills/best-in-code/references/spec-to-slices.md",
@@ -91,12 +85,12 @@ REQUIRED_FILES = (
 	"skills/best-in-code/scripts/init_project.py",
 	"skills/best-in-code/scripts/bounded_json.py",
 	"skills/best-in-code/scripts/memory_ops.py",
+	"skills/best-in-code/scripts/sources_catalog.py",
+	"skills/best-in-code/scripts/sources_catalog_tests.py",
 	"skills/best-in-code/scripts/context_compiler.py",
 	"skills/best-in-code/scripts/context_eval_trace_tests.py",
 	"skills/best-in-code/scripts/jev_runtime.py",
 	"skills/best-in-code/scripts/jev_runtime_tests.py",
-	"skills/best-in-code/references/jev-runtime.md",
-	"skills/best-in-code/references/async-operation-runtime.md",
 	"skills/best-in-code/assets/templates/TURN-POLICY.json",
 	"skills/best-in-code/assets/templates/RUN-CONTRACT-JEV.json",
 	"skills/best-in-code/scripts/eval_matrix.py",
@@ -150,13 +144,10 @@ REQUIRED_FILES = (
 	"skills/best-in-code/assets/templates/EVIDENCE.md",
 	"skills/best-in-code/assets/templates/EVALUATION.md",
 	"examples/graph-engineering-feature.json",
-	"examples/graph-engineering-feature.md",
 	"examples/loop-engineering-performance.json",
-	"examples/loop-engineering-performance.md",
 	"examples/performance-baseline.json",
 	"examples/performance-current.json",
 	"examples/performance-budget.json",
-	"examples/executable-agent-graph.md",
 )
 
 SCHEMA_EXPECTATIONS = {
@@ -172,8 +163,10 @@ SCHEMA_EXPECTATIONS = {
 	"EVALUATION.md": 1,
 	"DESIGN.md": 2,
 }
-SKILL_CHAR_BUDGET = 11000
-REFERENCE_CHAR_BUDGET = 20000
+# Ratchets: lower these when text is removed; raising one needs an ablation result showing the added text earns its context.
+SKILL_CHAR_BUDGET = 10500
+REFERENCE_CHAR_BUDGET = 10000
+TOTAL_SKILL_TEXT_BUDGET = 160000
 MANAGED_START = "<!-- harness:start -->"
 MANAGED_END = "<!-- harness:end -->"
 
@@ -284,10 +277,14 @@ def check_context_budget(root: Path, errors: list[str]) -> None:
 		errors.append(f"Reference {name} is not routed from SKILL.md Load by need")
 	for name in sorted(routed - references - {"SKILL.md"}):
 		errors.append(f"SKILL.md routes a missing reference: {name}")
+	total = len(content)
 	for item in sorted(skill_root.joinpath("references").glob("*.md")):
 		size = len(item.read_text(encoding="utf-8"))
+		total += size
 		if size > REFERENCE_CHAR_BUDGET:
-			errors.append(f"Reference {item.name} exceeds its {REFERENCE_CHAR_BUDGET}-character budget ({size}); split it by condition")
+			errors.append(f"Reference {item.name} exceeds its {REFERENCE_CHAR_BUDGET}-character budget ({size}); move checkable rules into code and cut the rest")
+	if total > TOTAL_SKILL_TEXT_BUDGET:
+		errors.append(f"SKILL.md plus references total {total} characters, over the {TOTAL_SKILL_TEXT_BUDGET} budget; prune before adding")
 
 
 def check_openai_yaml(root: Path, errors: list[str]) -> None:

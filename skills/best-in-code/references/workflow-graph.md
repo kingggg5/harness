@@ -44,7 +44,7 @@ The Business Analyst pass runs inside `INTAKE` or `PLAN` and adds no state or ga
 
 ## Optional run envelopes
 
-A task graph ([graph-engineering.md](graph-engineering.md)), concurrent writers ([execution-isolation.md](execution-isolation.md)), a loop ([loop-engineering.md](loop-engineering.md)) and their local ledgers ([graph runtime](graph-runtime.md), [loop runtime](loop-runtime.md)) are optional run-scoped contracts read only on their route trigger. None replaces `STATE.json`/`WORKFLOW.md` authority or Project Manager ownership of merge, integration, cleanup and gates.
+A task graph ([graph-engineering.md](graph-engineering.md)), concurrent writers ([execution-isolation.md](execution-isolation.md)), a loop ([loop-engineering.md](loop-engineering.md)) and their local ledgers ([graph runtime](runtimes.md), [loop runtime](runtimes.md)) are optional run-scoped contracts read only on their route trigger. None replaces `STATE.json`/`WORKFLOW.md` authority or Project Manager ownership of merge, integration, cleanup and gates.
 
 ## States and legal transitions
 

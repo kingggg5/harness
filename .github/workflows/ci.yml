@@ -29,6 +29,10 @@ jobs:
         run: python skills/best-in-code/scripts/validate_portability.py
       - name: Launcher regression suite
         run: node scripts/launcher_tests.mjs
+      - name: CLI help and examples suite
+        run: node scripts/cli_help_tests.mjs
+      - name: Evidence-source catalog suite
+        run: python -B skills/best-in-code/scripts/sources_catalog_tests.py
       - name: CI policy regression suite
         run: python scripts/check_eval_results_tests.py
       - name: Workflow supply-chain policy

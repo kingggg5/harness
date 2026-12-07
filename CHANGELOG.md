@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased — agent-facing text audit
+
+- Rules that code can check now live in code: `.harness/SOURCES.json` is validated by `sources_catalog.py` (`harness sources-validate`, and a `sources-valid` check in `harness doctor`), with the hook's credential and instruction patterns mirrored and covered by `sources_catalog_tests.py`. Every launcher command prints a description and per-subcommand help, enforced by `scripts/cli_help_tests.mjs`, which also runs every command listed in `examples/README.md`.
+- Deleted prose that restated code or CLI behavior: the ten runtime references (execution, graph, loop, Jev, eval, decision, context compiler, async operations, research basis, Jev guide) are replaced by one judgment-only `runtimes.md` plus `--help`; `docs/JEV_GUIDE.md`, `docs/RESEARCH_NOTES.md` and the eight narrative example walkthroughs are gone; `examples/README.md` is a table of runnable fixtures; `README.md` shrank from 42 KB to about 8 KB and maps each safety property to the suite that enforces it.
+- Text budgets are ratchets: `SKILL.md` 10,500 characters, each reference 10,000, and `SKILL.md` plus references 160,000 in total (references dropped from about 222 KB to 147 KB).
+- `evals/tools/build.py --bare-none` builds a no-skill condition with no Harness init or preloaded context, for ablations.
+
 ## 0.8.0 — lean router, evidence-tested triggers, practitioner methods and evidence sources
 
 - Methods instead of personas: a new `practitioner-methods.md` gives the first moves, instruments and evidence practitioners use for fields without a dedicated reference (crash triage, security, data migration, API change, incident, product question) and points bug, performance, UI, review and requirements work to their existing references. `SKILL.md` tells agents to run those methods with the project's own tools and look up current practice rather than adopt an "act as a senior X" persona. The QA and Researcher subagents keep their role lines and gain a paragraph naming their working methods; role packets gained "Base revision and diff target" and "Methods, tools and evidence sources" fields.

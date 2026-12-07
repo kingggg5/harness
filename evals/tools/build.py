@@ -1,9 +1,10 @@
 """Build live-model A/B trials for the Harness router.
 
 usage: build.py --variant LABEL=REF [--variant ...] --task ID [--task ...] [--reps N] [--explicit]
-                [--context none|agents|hook] [--label PREFIX] [--out DIR]
+                [--context none|agents|hook] [--bare-none] [--label PREFIX] [--out DIR]
 
 REF is a git revision of this repository, "worktree" for the files on disk, or "none" for no best-in-code skill.
+With --bare-none a "none" variant also gets no Harness init and no preloaded project context, so it carries no Harness text.
 Each trial gets OUT/trials/<task>-<variant>-r<n>/ with repo/, skills/ and PROMPT.txt, and OUT/manifest.json lists
 every trial built into OUT. Run one agent per trial with the description "<label> <trial-id>" and the PROMPT.txt
 text, then score the results with score.py.
@@ -130,7 +131,8 @@ def build_trial(out: Path, trial_id: str, task_id: str, task: dict, variant: dic
 	run(["git", "init", "-q", "-b", "main"], repo)
 	run(["git", *GIT_USER, "add", "-A"], repo)
 	run(["git", *GIT_USER, "commit", "-q", "-m", "baseline"], repo)
-	if task.get("decisions") or task.get("init"):
+	bare = args.bare_none and variant["plugin"] is None
+	if (task.get("decisions") or task.get("init")) and not bare:
 		record_decisions(repo, variant["setup"], task.get("decisions", []))
 	if (FIXTURE / "pending" / task_id).is_dir():
 		copy_files(FIXTURE / "pending" / task_id, repo)
@@ -158,13 +160,13 @@ def build_trial(out: Path, trial_id: str, task_id: str, task: dict, variant: dic
 		request = task["request"]
 	skills_dir = f"{trial}{os.sep}skills{os.sep}<name>{os.sep}SKILL.md"
 	prompt = PROMPT.format(repo=repo, trial=trial, skills_dir=skills_dir, skills="\n".join(lines), task=request)
-	extra = project_context(repo, variant["setup"], args.context)
+	extra = "" if bare else project_context(repo, variant["setup"], args.context)
 	if extra:
 		prompt = prompt.replace("\nUser request:", extra + "\nUser request:", 1)
 	(trial / "PROMPT.txt").write_text(prompt, encoding="utf-8", newline="\n")
 	return {
 		"id": trial_id, "variant": variant["label"], "task": task_id, "trial": str(trial), "repo": str(repo), "prompt": prompt,
-		"label": args.label, "ref": variant["ref"], "explicit": args.explicit, "context": args.context,
+		"label": args.label, "ref": variant["ref"], "explicit": args.explicit, "context": "none" if bare else args.context,
 	}
 
 
@@ -175,6 +177,7 @@ def parse_args():
 	parser.add_argument("--reps", type=int, default=3)
 	parser.add_argument("--explicit", action="store_true", help="invoke Harness explicitly (explicit_request, or 'Harness: ' + request)")
 	parser.add_argument("--context", choices=["none", "agents", "hook"], default="none", help="project text Claude Code would preload")
+	parser.add_argument("--bare-none", action="store_true", help="give 'none' variants no Harness init and no preloaded context")
 	parser.add_argument("--label", default="hab", help="agent description prefix used to match transcripts")
 	parser.add_argument("--out", type=Path, default=Path(tempfile.gettempdir()) / "harness-evals")
 	return parser.parse_args()

@@ -55,16 +55,10 @@ Files are in `references/`. Read one only when its signal applies; follow its li
 - Real independent branches or an explicit task graph → `graph-engineering.md`
 - Concurrent writers, worktrees, unattended execution → `execution-isolation.md`
 - Repeated, scheduled, proactive or explicitly bounded improvement work → `loop-engineering.md` (ordinary repair/retest needs no loop contract)
-- Durable loop supervision → `loop-runtime.md`; task-node receipts → `graph-runtime.md`
-- Provider-neutral executable role graph → `execution-runtime.md`
-- Long-running or resumable tools, steering while tools run, prompt-cache affinity or cache-token savings → `async-operation-runtime.md`
+- Durable graph or loop ledgers, an executable role graph, context compilation, typed decisions, Jev query-time context, behavior trials or traces, long-running tools → `runtimes.md`
 - Explicit model routing or cross-model handoff → `model-routing.md`
 - A needed optional backend, permission or isolation capability → `capability-contract.md`; probe only what is required
-- Typed semantic route/risk/guardrail recommendations → `decision-runtime.md`
-- Jev query-time context, visibility ladder, economic routing, script gating → `jev-runtime.md`; Jev limits and Exa, Gemini, compaction or CUA recipes → `jev-guide.md`
-- Bounded context compilation or source provenance → `context-compiler.md`
-- Running behavior trials or inspecting traces → `eval-runtime.md`; changing Harness evals or release gates → `harness-evaluation.md`
-- Researching changes to Harness architecture or policy → `research-basis-2026.md`
+- Changing Harness evals or release gates → `harness-evaluation.md`
 - ShipProof selected as an available evidence backend → `shipproof-routing.md`
 
 ## Use installed skills
