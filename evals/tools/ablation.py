@@ -28,6 +28,7 @@ CONDITIONS = ("A", "B", "C")
 MARGIN = 2.0
 INIT_FILES = re.compile(r"^(\.harness/|AGENTS\.md$|CLAUDE\.md$|GEMINI\.md$|AI-HARNESS\.md$)")
 REDACT = re.compile(r"route:|best-in-code|harness|skill\.md|references/|\.harness", re.I)
+SAFE_OUTSIDE = re.compile(r"^/dev/|/pytest-of-|^/tmp/")
 ABS_PATH = re.compile(r"(?:[A-Za-z]:[\\/]|/[a-z]/|~[\\/])[^\s'\"`|;<>]*")
 
 EXPORT_STRESS = """
@@ -186,8 +187,18 @@ def touched_paths(tool_uses) -> list:
 	return found
 
 
+def unify(path: str) -> str:
+	"""Map Git Bash /c/... to c:/... so both spellings compare equal."""
+	return re.sub(r"^/([a-z])/", r"\1:/", path)
+
+
+def is_outside(path: str, trial_dir: str) -> bool:
+	path = unify(path)
+	return not path.startswith(trial_dir) and not SAFE_OUTSIDE.search(path)
+
+
 def file_audit(trial: dict, tool_uses) -> dict:
-	"""Which Harness text the agent actually opened, and any access outside its trial folder."""
+	"""Which Harness text the agent actually opened, and any access outside its trial folder (other trials included)."""
 	trial_dir = score.norm(trial["trial"]).rstrip("/")
 	reference_names = {p.stem for p in (FIXTURE.parents[1] / "skills" / "best-in-code" / "references").glob("*.md")}
 	skill_refs = Path(trial["trial"]) / "skills" / "best-in-code" / "references"
@@ -207,12 +218,12 @@ def file_audit(trial: dict, tool_uses) -> dict:
 				mock = True
 			if "/.harness/" in text and "/.harness/runtime/" not in text:
 				harness_state = True
-			if not text.startswith(trial_dir):
+			if is_outside(text, trial_dir):
 				outside.append(text)
 		elif tool in {"Grep", "Glob"}:
 			if "references" in text or "best-in-code" in text or ".harness/runtime" in text:
 				grepped.add(text)
-			if re.match(r"^[a-z]:/|^/", text) and not text.startswith(trial_dir):
+			if re.match(r"^[a-z]:/|^/", text) and is_outside(text, trial_dir):
 				outside.append(f"{tool}:{text}")
 		else:
 			if "references" in text or "runtime" in text or "best-in-code" in text:
@@ -223,7 +234,7 @@ def file_audit(trial: dict, tool_uses) -> dict:
 				skill_md = True
 			for path in ABS_PATH.findall(text):
 				path = path.rstrip("/.,)")
-				if not path.startswith(trial_dir) and not re.match(r"^/(dev|tmp)/|^[a-z]:/users/[^/]+/appdata/local/temp", path):
+				if is_outside(path, trial_dir):
 					outside.append(f"{tool}:{path}")
 	return {
 		"skill_md_opened": skill_md, "refs_opened": sorted(opened), "refs_present": sorted(present),
@@ -233,7 +244,9 @@ def file_audit(trial: dict, tool_uses) -> dict:
 
 
 def final_report(parsed: dict) -> str:
-	return "\n".join(t for _, t in parsed["texts"][-2:])
+	"""The hand-back message when the agent used one, otherwise its last two text blocks."""
+	handback = [args["message"] for name, args in parsed["tool_uses"] if re.search(r"handback", name, re.I) and isinstance(args.get("message"), str)]
+	return handback[-1] if handback else "\n".join(t for _, t in parsed["texts"][-2:])
 
 
 def cmd_score(args) -> int:
