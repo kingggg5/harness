@@ -60,7 +60,6 @@
 		"hooks/",
 		"assets/",
 		"examples/",
-		"docs/ENGINEERING_WORKFLOWS.md",
 		"scripts/check_eval_results.py",
 		"scripts/check_eval_results_tests.py",
 		"scripts/generate-sbom.mjs",

@@ -58,7 +58,7 @@ Terminal states are `PASS_WITH_EVIDENCE`, `CONDITIONAL`, `BLOCKED`, `BUDGET_EXHA
 
 The verifier registry is trusted runtime configuration, not contract or recalled-memory content. Each entry binds one `command_id` to a reviewed executable plus fixed argument policy, working-directory boundary, timeout, output cap, environment allowlist, and evidence adapter. Verifiers are read-only by default and cannot push, deploy, publish, delete, change permissions, or invoke an unrestricted shell. Reject unknown IDs; never fall back to interpreting the ID or model text as a command.
 
-For a performance goal, pair this contract with [performance-engineering.md](performance-engineering.md); a faster result that changes semantics, checks or the benchmark is a failed experiment.
+For a performance goal, a faster result that changes semantics, checks or the benchmark is a failed experiment.
 
 ## Compose with task graphs and memory
 

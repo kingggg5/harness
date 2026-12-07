@@ -6,11 +6,11 @@ Use `scripts/memory_ops.py` for durable mutations, validation, recall, rendering
 
 ## Identity, stores, and authority
 
-- `IDENTITY.json` holds a random stable Project ID, logical monorepo scope, and sanitized Git remote/root fingerprint. Renames and clones of the same logical project retain the ID. A changed remote/root/scope blocks recall and writes; rebinding is an init operation ([provider-adapters.md](provider-adapters.md)).
+- `IDENTITY.json` holds a random stable Project ID, logical monorepo scope, and sanitized Git remote/root fingerprint. Renames and clones of the same logical project retain the ID. A changed remote/root/scope blocks recall and writes; rebinding is an init operation (`harness init --help`).
 - Project durable memory: `.harness/MEMORY.json`.
 - Global durable memory: `$HARNESS_HOME/MEMORY.json`, otherwise `~/.harness/MEMORY.json`, only when accessible and authorized.
 - Task-only override: current `WORKFLOW.md`; a task record in `MEMORY.json` requires the exact current Run ID and is removed or superseded at run close.
-- Optional semantic adapter: a project-scoped index built only from a sanitized export under `.harness/.cache/memory`. It is not authority. MemPalace setup: [capability-contract.md](capability-contract.md).
+- Optional semantic adapter: a project-scoped index built only from a sanitized export under `.harness/.cache/memory`. It is not authority.
 
 `MEMORY.json.revision` is the single durable-memory revision. `STATE.json.memory_revision_seen`, workflow ledgers, and Markdown view revisions are observations, never competing authorities.
 

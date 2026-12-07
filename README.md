@@ -63,9 +63,8 @@ Harness remember project: API pagination uses cursors
 | How a task is routed and which reference loads | [`skills/best-in-code/SKILL.md`](skills/best-in-code/SKILL.md) |
 | Delivery states and gates | [`workflow-graph.md`](skills/best-in-code/references/workflow-graph.md); `STATE.json` is the machine-readable authority |
 | Optional runtimes (graph/loop ledgers, execution kernel, context compiler, decisions, Jev, traces) | [`runtimes.md`](skills/best-in-code/references/runtimes.md) and each command's `--help` |
-| Spec, test-first, review and retrospective workflows | [`docs/ENGINEERING_WORKFLOWS.md`](docs/ENGINEERING_WORKFLOWS.md) |
 | Runnable fixtures | [`examples/README.md`](examples/README.md) |
-| Model profiles and provider bindings | [`model-routing.md`](skills/best-in-code/references/model-routing.md), [`provider-adapters.md`](skills/best-in-code/references/provider-adapters.md) |
+| Model profiles | [`model-routing.md`](skills/best-in-code/references/model-routing.md) |
 
 ## Enforced by code, not prose
 

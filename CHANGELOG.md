@@ -4,8 +4,9 @@
 
 - Rules that code can check now live in code: `.harness/SOURCES.json` is validated by `sources_catalog.py` (`harness sources-validate`, and a `sources-valid` check in `harness doctor`), with the hook's credential and instruction patterns mirrored and covered by `sources_catalog_tests.py`. Every launcher command prints a description and per-subcommand help, enforced by `scripts/cli_help_tests.mjs`, which also runs every command listed in `examples/README.md`.
 - Deleted prose that restated code or CLI behavior: the ten runtime references (execution, graph, loop, Jev, eval, decision, context compiler, async operations, research basis, Jev guide) are replaced by one judgment-only `runtimes.md` plus `--help`; `docs/JEV_GUIDE.md`, `docs/RESEARCH_NOTES.md` and the eight narrative example walkthroughs are gone; `examples/README.md` is a table of runnable fixtures; `README.md` shrank from 42 KB to about 8 KB and maps each safety property to the suite that enforces it.
-- Text budgets are ratchets: `SKILL.md` 10,500 characters, each reference 10,000, and `SKILL.md` plus references 160,000 in total (references dropped from about 222 KB to 147 KB).
+- Text budgets are ratchets that fail CI when text grows: `SKILL.md`, each reference (10,000) and `SKILL.md` plus references in total.
 - `evals/tools/build.py --bare-none` builds a no-skill condition with no Harness init or preloaded context, for ablations.
+- A pre-registered blinded ablation (`evals/ablation/`) ran 18 Opus trials on `t9-export` and `t12-triage` with the full text, domain-only text and no Harness text. All three scored a median 10/10 on probes and a blinded Sonnet judge, so by the pre-registered 2-point rule the 11 generic process references, the three references trials actually opened (`mode-routing`, `provider-adapters`, `capability-contract`) and `docs/ENGINEERING_WORKFLOWS.md` are deleted. `SKILL.md` is now 8,544 characters, which is also its budget, and the skill plus references total budget is 79,000. Trial skills now ship `scripts/` like a real install.
 
 ## 0.8.0 — lean router, evidence-tested triggers, practitioner methods and evidence sources
 

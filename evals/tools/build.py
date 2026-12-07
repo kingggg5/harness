@@ -25,7 +25,8 @@ EVALS = Path(__file__).resolve().parents[1]
 HARNESS = EVALS.parent
 FIXTURE = EVALS / "fixture"
 PLUGIN_PATHS = ["skills/best-in-code", "adapters", "hooks", ".claude-plugin", ".codex-plugin"]
-SKILL_PATHS = ["SKILL.md", "references", "assets/templates"]
+# A real install ships scripts/ with the skill; without it agents hunt for the initializer the skill names.
+SKILL_PATHS = ["SKILL.md", "references", "assets/templates", "scripts"]
 MOCK_ORDER = ["ui-craft", "motion-kit", "library-docs", "security-audit", "slide-deck", "spreadsheet-tools"]
 GIT_USER = ["-c", "user.name=fixture", "-c", "user.email=fixture@example.invalid"]
 DECISION_SOURCE = "human:product-owner"

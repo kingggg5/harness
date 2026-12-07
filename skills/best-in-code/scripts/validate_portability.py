@@ -54,32 +54,22 @@ REQUIRED_FILES = (
 	"README.md",
 	"SECURITY.md",
 	"THIRD-PARTY-NOTICES.md",
-	"docs/ENGINEERING_WORKFLOWS.md",
 	"adapters/project/AGENTS.md.fragment",
 	"adapters/project/CLAUDE.md.fragment",
 	"adapters/project/GEMINI.md.fragment",
 	"adapters/project/GENERIC.md",
 	"skills/best-in-code/SKILL.md",
 	"skills/best-in-code/agents/openai.yaml",
-	"skills/best-in-code/references/mode-routing.md",
 	"skills/best-in-code/references/runtimes.md",
 	"skills/best-in-code/references/workflow-graph.md",
 	"skills/best-in-code/references/graph-engineering.md",
 	"skills/best-in-code/references/loop-engineering.md",
 	"skills/best-in-code/references/execution-isolation.md",
 	"skills/best-in-code/references/model-routing.md",
-	"skills/best-in-code/references/performance-engineering.md",
-	"skills/best-in-code/references/requirements-analysis.md",
-	"skills/best-in-code/references/spec-to-slices.md",
-	"skills/best-in-code/references/behavioral-testing.md",
-	"skills/best-in-code/references/review-and-retrospective.md",
 	"skills/best-in-code/references/context-and-invocation.md",
-	"skills/best-in-code/references/capability-contract.md",
-	"skills/best-in-code/references/provider-adapters.md",
 	"skills/best-in-code/references/memory-loop.md",
 	"skills/best-in-code/references/harness-evaluation.md",
 	"skills/best-in-code/references/skill-supply-chain.md",
-	"skills/best-in-code/references/practitioner-methods.md",
 	"skills/best-in-code/references/evidence-sources.md",
 	"skills/best-in-code/assets/templates/SOURCES.json",
 	"skills/best-in-code/scripts/init_project.py",
@@ -164,9 +154,9 @@ SCHEMA_EXPECTATIONS = {
 	"DESIGN.md": 2,
 }
 # Ratchets: lower these when text is removed; raising one needs an ablation result showing the added text earns its context.
-SKILL_CHAR_BUDGET = 10500
+SKILL_CHAR_BUDGET = 8544
 REFERENCE_CHAR_BUDGET = 10000
-TOTAL_SKILL_TEXT_BUDGET = 160000
+TOTAL_SKILL_TEXT_BUDGET = 79000
 MANAGED_START = "<!-- harness:start -->"
 MANAGED_END = "<!-- harness:end -->"
 

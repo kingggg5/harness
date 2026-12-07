@@ -49,7 +49,7 @@ At run completion, remove the graph from active annexes and archive it with the 
 
 ## Context packets and execution
 
-For a whole-spec implementation, read [spec-to-slices.md](spec-to-slices.md): only slices with completed, verified prerequisites are ready. Keep acceptance at the integration tip and preserve the existing capability, workspace and model authorization.
+For a whole-spec implementation, only slices with completed, verified prerequisites are ready. Keep acceptance at the integration tip and preserve the existing capability, workspace and model authorization.
 
 The Project Manager emits one minimal role packet per scheduled node: objective, verified memory/source IDs, exact input artifact names, exclusions, read/write scope, capabilities, checks, and stop condition. Pass artifacts, not whole conversations. Re-verify stale project-map, web, retrieved-memory, or previous-node claims before they can drive code or a gate.
 

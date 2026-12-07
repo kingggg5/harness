@@ -2,7 +2,7 @@
 
 ## Matt Pocock skills
 
-Selected workflow instructions in `skills/best-in-code/references/spec-to-slices.md`, `behavioral-testing.md`, `review-and-retrospective.md` and `context-and-invocation.md` adapt practices from [mattpocock/skills](https://github.com/mattpocock/skills), inspected at v1.3.1 (`24fe0ef7737efae15c87225755e9f6f5965e4888`). Upstream code and runtime scripts are not bundled.
+Selected workflow instructions in `skills/best-in-code/references/context-and-invocation.md` adapt practices from [mattpocock/skills](https://github.com/mattpocock/skills), inspected at v1.3.1 (`24fe0ef7737efae15c87225755e9f6f5965e4888`). Upstream code and runtime scripts are not bundled.
 
 MIT License
 
