@@ -45,7 +45,7 @@ Use machine-readable `git worktree list --porcelain -z` for automation. Prefer n
 
 An unattended label such as “overnight” never means unlimited. The validated loop contract, iteration steps and budgets live in [loop-engineering.md](loop-engineering.md). Inside an isolated workspace, a failed iteration restores only the worker-owned slice through a recoverable operation; never reset shared/user work, keep a failing partial change, rewrite the objective, weaken a gate, or convert a timeout into a pass. When safe restoration is uncertain, preserve the worktree and escalate.
 
-The supervisor treats event logs as history, not current truth. It checks worker/process liveness, last verified progress, branch/worktree identity, budget usage, pending human decisions, and external waits. A stale worker is inspected once, then cancelled or escalated at the declared deadline; it is not relaunched indefinitely. The [loop runtime ledger](loop-runtime.md) can invalidate and continue/block/cancel an outer iteration lease; the [graph runtime ledger](graph-runtime.md) can requeue/fail/block an inner node lease. Neither can stop the underlying process or remove its workspace. Finish as `PASS_WITH_EVIDENCE`, `CONDITIONAL`, `BLOCKED`, `BUDGET_EXHAUSTED`, `NO_PROGRESS`, or `CANCELLED`.
+The supervisor treats event logs as history, not current truth. It checks worker/process liveness, last verified progress, branch/worktree identity, budget usage, pending human decisions, and external waits. A stale worker is inspected once, then cancelled or escalated at the declared deadline; it is not relaunched indefinitely. The [loop runtime ledger](runtimes.md) can invalidate and continue/block/cancel an outer iteration lease; the [graph runtime ledger](runtimes.md) can requeue/fail/block an inner node lease. Neither can stop the underlying process or remove its workspace. Finish as `PASS_WITH_EVIDENCE`, `CONDITIONAL`, `BLOCKED`, `BUDGET_EXHAUSTED`, `NO_PROGRESS`, or `CANCELLED`.
 
 Push, PR creation, merge, deploy, publish, payment, deletion, permission changes, paid calls, and production mutation retain their normal human gates. Successful tests are evidence, not authorization.
 
@@ -64,8 +64,3 @@ Harness adopts contracts, not tool brands. Do not install these automatically:
 | External worktree pool, loop runner, pre-push gate or fleet coordinator | A measured setup, iteration or supervision bottleneck remains | Security sandboxing, unlimited runs, push/merge/release authority, human intent decisions, destructive cleanup, or external-write consent |
 
 Before adopting an external backend, apply [skill-supply-chain.md](skill-supply-chain.md) and pin an approved version or commit; also verify its Windows/Linux support, resource bounds, rollback, and deterministic tests.
-
-## Research basis
-
-The dated evidence behind this design (checked August 2026) lives in [research-basis-2026.md](research-basis-2026.md#execution-isolation); read it only when changing this policy.
-

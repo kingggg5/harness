@@ -4,7 +4,7 @@ Loop Engineering moves repeated prompting into a bounded supervisor contract. Us
 
 The portable contract is `.harness/LOOP-CONTRACT.json`. It describes intent and limits; it does not schedule work, meter usage, execute a verifier, launch agents, grant permissions, or authorize an external action. A backend that cannot truthfully report and enforce a declared budget is not ready for unattended use; fall back to one bounded iteration.
 
-For durable local receipts across process or model restarts, Project Manager may add the optional [loop runtime ledger](loop-runtime.md).
+For durable local receipts across process or model restarts, Project Manager may add the optional [loop runtime ledger](runtimes.md).
 
 ```text
 trigger → select one bounded objective → act → verify → record evidence
@@ -58,11 +58,11 @@ Terminal states are `PASS_WITH_EVIDENCE`, `CONDITIONAL`, `BLOCKED`, `BUDGET_EXHA
 
 The verifier registry is trusted runtime configuration, not contract or recalled-memory content. Each entry binds one `command_id` to a reviewed executable plus fixed argument policy, working-directory boundary, timeout, output cap, environment allowlist, and evidence adapter. Verifiers are read-only by default and cannot push, deploy, publish, delete, change permissions, or invoke an unrestricted shell. Reject unknown IDs; never fall back to interpreting the ID or model text as a command.
 
-For a performance goal, pair this contract with [performance-engineering.md](performance-engineering.md); a faster result that changes semantics, checks or the benchmark is a failed experiment.
+For a performance goal, a faster result that changes semantics, checks or the benchmark is a failed experiment.
 
 ## Compose with task graphs and memory
 
-`LOOP-CONTRACT.json` is the supervisor envelope: trigger, goal, verifier order, budgets, scope, and stop rules. Its optional [loop runtime](loop-runtime.md) records outer deliveries, iteration leases, accepted best/source receipts, usage, and stop state. `TASK-GRAPH.json` is optional execution topology inside one iteration; the local graph runtime records inner node leases, artifacts, Git lineage, and resume checks. `STATE.json` remains lifecycle authority; `MEMORY.json` remains durable-memory authority.
+`LOOP-CONTRACT.json` is the supervisor envelope: trigger, goal, verifier order, budgets, scope, and stop rules. Its optional [loop runtime](runtimes.md) records outer deliveries, iteration leases, accepted best/source receipts, usage, and stop state. `TASK-GRAPH.json` is optional execution topology inside one iteration; the local graph runtime records inner node leases, artifacts, Git lineage, and resume checks. `STATE.json` remains lifecycle authority; `MEMORY.json` remains durable-memory authority.
 
 Only use `task-graph` execution when an iteration contains genuinely independent work. Parallel writers need isolated worktrees/workspaces and disjoint ownership. One Project Manager integrates results.
 
@@ -82,5 +82,5 @@ Progress receipts are run evidence, not memory. After completion, a human-approv
 
 ## Evidence basis
 
-The dated provider evidence behind this design lives in [research-basis-2026.md](research-basis-2026.md#loop-engineering); read it only when changing this policy. Re-check vendor-specific commands and capabilities before use.
+Re-check vendor-specific commands and capabilities before use.
 

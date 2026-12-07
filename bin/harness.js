@@ -40,6 +40,7 @@ const PROJECT_SCRIPTS = {
 	"perf-check": { script: "performance_budget.py", prefix: [] },
 	"perf-validate": { script: "performance_budget.py", prefix: ["--validate"] },
 	trace: { script: "trace_ops.py", prefix: [] },
+	"sources-validate": { script: "sources_catalog.py", prefix: [] },
 	evals: { script: "run_memory_evals.py", prefix: [] },
 	race: { script: "race_tests.py", prefix: [] },
 };
@@ -76,6 +77,7 @@ Project lifecycle:
   perf-check  Compare bounded baseline/current performance evidence
   perf-validate Validate one cross-language performance result
   trace       Validate, inspect, summarize usage, redact, or dry-run replay of a trace
+  sources-validate Check .harness/SOURCES.json for credentials, instructions and placeholders
 
 Memory operations (memory_ops.py):
   remember | correct | forget | recall | status | render

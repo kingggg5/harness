@@ -982,7 +982,7 @@ def write_manifest(root: Path, raw_path: str, manifest: dict[str, Any]) -> Path:
 def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
 	parser = argparse.ArgumentParser(description="Compile bounded Harness context or validate a tool registry")
 	subparsers = parser.add_subparsers(dest="command", required=True)
-	compile_parser = subparsers.add_parser("compile", help="Build a deterministic context manifest")
+	compile_parser = subparsers.add_parser("compile", help="Build a deterministic context manifest", description="Build a deterministic, bounded, provenance-labelled context manifest for a handoff, resumed run or multi-module task. Memory, includes and repository content are labelled untrusted; injection-like text is quarantined.")
 	compile_parser.add_argument("--project", required=True, help="Project root")
 	compile_parser.add_argument("--task", required=True, help="Current task; at most 16 KiB UTF-8")
 	compile_parser.add_argument("--include", action="append", default=[], help="Task-relevant project-relative file; repeatable")
@@ -994,7 +994,7 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
 	compile_parser.add_argument("--max-source-bytes", type=int, default=DEFAULT_MAX_SOURCE_BYTES, help="Maximum bytes read from one file or Git lane")
 	compile_parser.add_argument("--scan-bytes", type=int, default=DEFAULT_SCAN_BYTES, help="Maximum bytes scanned for requested symbols")
 	compile_parser.add_argument("--output", help="Optional project-relative output path; stdout when omitted")
-	registry_parser = subparsers.add_parser("validate-tools", help="Validate a closed, bounded tool registry")
+	registry_parser = subparsers.add_parser("validate-tools", help="Validate a closed, bounded tool registry", description="Validate a closed, bounded tool registry. Write, external and destructive tools need an approval and idempotency policy.")
 	registry_parser.add_argument("--registry", required=True, help="Tool registry JSON path")
 	registry_parser.add_argument("--json", action="store_true", help="Print a machine-readable result")
 	return parser.parse_args(argv)

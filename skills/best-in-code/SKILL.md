@@ -18,7 +18,7 @@ Start your first reply with one route line built from the two sections below, be
 Read each listed reference before the work it governs. `refs: none` is normal for small work.
 
 - **Small, implementation-ready task:** inspect the affected files and repository conventions, make the change, run proportionate checks. Skip unrelated references, repo maps, role packets and graph/loop machinery.
-- **Spec, ticket breakdown or design interview:** synthesize settled decisions and inspect facts before asking. Planning-only and retrospective-proposal requests return the baseline or report without starting a delivery run or product changes. Planning-only work reads `spec-to-slices.md`; add `requirements-analysis.md` only when business outcome, actors or rules are unclear, and leave lifecycle, scale and UI references for implementation.
+- **Spec, ticket breakdown or design interview:** synthesize settled decisions and inspect facts before asking. Planning-only and retrospective-proposal requests return the baseline or report without starting a delivery run or product changes.
 - **Bug fix exposing a missing test seam or prevention opportunity:** complete and report the original fix first; a follow-up recommendation neither invokes a user-only skill nor widens scope.
 - **`.harness/INDEX.md` exists:** use it and `STATE.json` to identify the current run and relevant records. Resume an unfinished run for an explicit resume or a clear continuation; a new task must not silently replace it, and ambiguous overlap goes to the human. Validate Project/Run identity before project-scoped writes.
 - **Explicit init, or standard/full implementation missing canonical files:** use the non-destructive initializer. Inspect partial or mixed state before repair; preserve existing instructions and runtime pins. Migrations use a preview bound to human approval.
@@ -28,43 +28,23 @@ Read each listed reference before the work it governs. `refs: none` is normal fo
 Files are in `references/`. Read one only when its signal applies; follow its links only for the active operation.
 
 **Delivery lifecycle**
-- Choosing standard/full, an ambiguous route, whether a gate applies → `mode-routing.md`
 - Lifecycle transition, multi-role ownership, acceptance state → `workflow-graph.md`
 - Recall, remember, correct, forget, export, run closure → `memory-loop.md` (direct memory commands skip the delivery graph)
-- Init, migrate, upgrade, provider adapter → `provider-adapters.md` with the full package's non-destructive lifecycle scripts
 - Loading another skill, handoff/resume, phase or context boundary → `context-and-invocation.md`
 
 **Build and verify**
-- Crash triage, security, data migration, API change, incident or product question → `practitioner-methods.md`
 - Real-user crash, error, ticket or usage data, or choosing which defect to fix → `evidence-sources.md`
-- Nontrivial conventions or quality decisions → `engineering-standards.md`
-- Spec synthesis, material design questions, verifiable slices, whole-spec integration → `spec-to-slices.md`
-- Test-first work, regression reproduction, observable test boundary → `behavioral-testing.md`; bug close-out, missing regression seam or prevention follow-up → its "Close the bug" section
-- Diff review, PR evidence, explicitly requested session retrospective → `review-and-retrospective.md`
-- Unclear business outcome, actors, rules or acceptance behavior → `requirements-analysis.md`
-- Bug, security or architecture unknowns; performance/scale uncertainty after its contract is set → `discovery-loop.md`
-- Named latency, throughput, CPU/RSS, allocation, cache, I/O, scale or performance-rewrite outcome → `performance-engineering.md`
 
 **Research and design**
-- Current library/API facts or other external evidence → `research-routing.md`
 - Installing, updating, writing or changing a skill, plugin, hook or MCP server → `skill-supply-chain.md`
-- UI implementation, frontend review, motion → `frontend-skill-routing.md`
-- New or changed design direction, UX-law reasoning, user-friendly success contract, visual references → `ux-laws-and-visual-discovery.md`
 
 **Runtime and scale** (only when the task names or needs them)
 - Real independent branches or an explicit task graph → `graph-engineering.md`
 - Concurrent writers, worktrees, unattended execution → `execution-isolation.md`
 - Repeated, scheduled, proactive or explicitly bounded improvement work → `loop-engineering.md` (ordinary repair/retest needs no loop contract)
-- Durable loop supervision → `loop-runtime.md`; task-node receipts → `graph-runtime.md`
-- Provider-neutral executable role graph → `execution-runtime.md`
-- Long-running or resumable tools, steering while tools run, prompt-cache affinity or cache-token savings → `async-operation-runtime.md`
+- Durable graph or loop ledgers, an executable role graph, context compilation, typed decisions, Jev query-time context, behavior trials or traces, long-running tools → `runtimes.md`
 - Explicit model routing or cross-model handoff → `model-routing.md`
-- A needed optional backend, permission or isolation capability → `capability-contract.md`; probe only what is required
-- Typed semantic route/risk/guardrail recommendations → `decision-runtime.md`
-- Jev query-time context, visibility ladder, economic routing, script gating → `jev-runtime.md`; Jev limits and Exa, Gemini, compaction or CUA recipes → `jev-guide.md`
-- Bounded context compilation or source provenance → `context-compiler.md`
-- Running behavior trials or inspecting traces → `eval-runtime.md`; changing Harness evals or release gates → `harness-evaluation.md`
-- Researching changes to Harness architecture or policy → `research-basis-2026.md`
+- Changing Harness evals or release gates → `harness-evaluation.md`
 - ShipProof selected as an available evidence backend → `shipproof-routing.md`
 
 ## Use installed skills
@@ -90,7 +70,7 @@ Harness routes; installed host skills supply specialist craft. When routing and 
 
 Choose checks for the changed behavior and risk. Fix failures the task caused and rerun affected checks within existing authorization; local tests verified to use disposable fixtures without production access need no further approval. Never weaken valid assertions to obtain a pass.
 
-Keep making and checking apart: an isolated checker (such as `harness-qa`, where the scale calls for one) gets the base revision, diff target, acceptance criteria and check commands, not the maker's summary, and every pass carries its `capability-contract.md` label. Accept claims only on evidence the check produced or reran (command output, reproduced numbers, screenshots, source data). Only isolated context and ownership justify an independent-review claim.
+Keep making and checking apart: an isolated checker (such as `harness-qa`, where the scale calls for one) gets the base revision, diff target, acceptance criteria and check commands, not the maker's summary, and every pass carries its isolation label. Accept claims only on evidence the check produced or reran (command output, reproduced numbers, screenshots, source data). Only isolated context and ownership justify an independent-review claim.
 
 Record reusable decisions concisely in canonical memory when authorized. Report the outcome, checks actually run, unresolved risks and unavailable evidence. When a defect affected users or money, derive its direction and size from the reproduced numbers (who paid or received more or less, and by how much) before suggesting remediation such as refunds.
 

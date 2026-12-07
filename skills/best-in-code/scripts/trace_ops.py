@@ -524,8 +524,16 @@ def _bounded_int(value: str, low: int, high: int) -> int:
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
 	parser = argparse.ArgumentParser(description="Operate on bounded hash-chained Harness JSONL traces")
 	subparsers = parser.add_subparsers(dest="command", required=True)
-	for name in ("validate", "timeline", "inspect", "redact", "replay", "usage"):
-		subparser = subparsers.add_parser(name)
+	helps = {
+		"validate": "check fields, bounds, sequence, identity and the full SHA-256 chain",
+		"timeline": "list events in order",
+		"inspect": "show one event by --sequence",
+		"redact": "write a redacted copy to a new --output file",
+		"replay": "dry-run the recorded transitions without side effects",
+		"usage": "sum validated model usage and report cache-telemetry coverage",
+	}
+	for name, text in helps.items():
+		subparser = subparsers.add_parser(name, help=text, description=text[0].upper() + text[1:] + ".")
 		subparser.add_argument("--trace", required=True, help="Path to the source JSONL trace")
 		subparser.add_argument("--json", action="store_true", help="Print machine-readable JSON")
 	if "timeline" in subparsers.choices:
